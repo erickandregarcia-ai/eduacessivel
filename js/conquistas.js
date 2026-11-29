@@ -24,7 +24,7 @@ EA.Conq = (() => {
         '<span class="b-ico" aria-hidden="true">' + c.ico + '</span>' +
         '<span class="b-nome">' + c.nome + '</span>' +
         '<span class="b-desc">' + (ok ? c.desc : 'Bloqueada') + '</span>';
-      li.setAttribute('aria-label', c.nome + (ok ? ' — conquistada: ' + c.desc : ' — ainda bloqueada'));
+      li.setAttribute('aria-label', c.nome + (ok ? ', conquistada: ' + c.desc : ', ainda bloqueada'));
       ul.appendChild(li);
     });
     const xp = Math.min(st.xp, 100);
