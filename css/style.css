@@ -81,7 +81,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
   padding:5px 14px;margin-bottom:18px;
 }
 h1{
-  font-size:min(clamp(2.4rem,6vw,3.6rem),11vw);line-height:1.05;overflow-wrap:anywhere;
+  font-size:clamp(2.4rem,6vw,3.6rem);line-height:1.05;overflow-wrap:anywhere;
   color:var(--ameixa);letter-spacing:-.02em;
 }
 h1 em{font-style:normal;color:var(--petroleo)}
