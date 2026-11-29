@@ -26,7 +26,7 @@ EA.DADOS = {
     },
     {
       k: ['pizza', 'exemplo'],
-      r: 'Exemplo: se uma pizza é cortada em 4 fatias iguais e você come 1 fatia, comeu 1/4 da pizza. Se come 2 fatias, comeu 2/4 — que é o mesmo que 1/2 (metade).',
+      r: 'Exemplo: se uma pizza é cortada em 4 fatias iguais e você come 1 fatia, comeu 1/4 da pizza. Se come 2 fatias, comeu 2/4, que é o mesmo que 1/2 (metade).',
       s: 'Pizza em 4 fatias: 1 fatia = 1/4. Duas fatias = 2/4 = metade da pizza.',
       pic: '🍕'
     },
@@ -38,7 +38,7 @@ EA.DADOS = {
     },
     {
       k: ['equivalente', 'equivalencia', 'igual'],
-      r: 'Frações equivalentes representam a mesma quantidade, mesmo escritas de jeitos diferentes. Exemplo: 1/2 = 2/4, porque multiplicando o numerador e o denominador de 1/2 por 2 obtemos 2/4 — metade de uma pizza é o mesmo que 2 de 4 fatias. Para achar uma equivalente, multiplique ou divida numerador e denominador pelo mesmo número: 1/2 = 2/4 = 4/8.',
+      r: 'Frações equivalentes representam a mesma quantidade, mesmo escritas de jeitos diferentes. Exemplo: 1/2 = 2/4, porque multiplicando o numerador e o denominador de 1/2 por 2 obtemos 2/4: metade de uma pizza é o mesmo que 2 de 4 fatias. Para achar uma equivalente, multiplique ou divida numerador e denominador pelo mesmo número: 1/2 = 2/4 = 4/8.',
       s: '1/2 = 2/4: é a mesma quantidade, escrita de outro jeito.',
       pic: '🔄'
     },
@@ -54,7 +54,7 @@ EA.DADOS = {
 
   respostasRapidas: [
     { rotulo: '👍 Entendi', msg: 'Entendi, obrigado!', resp: 'Que ótimo! Se surgir outra dúvida, é só perguntar.' },
-    { rotulo: '🤔 Não entendi', msg: 'Ainda não entendi', resp: 'Sem problemas! Vou tentar explicar de outro jeito: imagine dividir algo em partes iguais e pegar algumas delas — isso é uma fração.' },
+    { rotulo: '🤔 Não entendi', msg: 'Ainda não entendi', resp: 'Sem problemas! Vou tentar explicar de outro jeito: imagine dividir algo em partes iguais e pegar algumas delas. Isso é uma fração.' },
     { rotulo: '🔁 Repete', msg: 'Pode repetir?', resp: null /* repete a última resposta */ }
   ],
 

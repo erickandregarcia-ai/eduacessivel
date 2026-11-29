@@ -148,6 +148,9 @@ h2{font-size:clamp(1.5rem,3.5vw,2rem);color:var(--ameixa);margin-bottom:14px;let
   background:var(--lavanda);border-radius:var(--raio);
   padding:18px 22px;font-size:.95rem;color:var(--ameixa);max-width:78ch;
 }
+.planos-nota{margin-top:24px;max-width:none}
+.planos-nota ul{margin:8px 0 10px 20px}
+.planos-nota li{margin:4px 0}
 
 /* ---------- rodapé ---------- */
 .rodape{
