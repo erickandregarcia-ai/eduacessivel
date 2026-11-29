@@ -19,7 +19,7 @@ EA.DADOS = {
   faq: [
     {
       geral: true,
-      k: ['o que e', 'fracao', 'fracoes'],
+      k: ['fracao', 'fracoes'],
       r: 'Uma fração representa uma parte de um todo dividido em partes iguais. O número de cima (numerador) diz quantas partes pegamos; o de baixo (denominador) diz em quantas partes iguais o todo foi dividido.',
       s: 'Fração é um pedaço de algo dividido em partes iguais. Ex.: 1/2 = uma de duas partes iguais.',
       pic: '🍕'
