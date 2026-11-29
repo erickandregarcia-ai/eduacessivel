@@ -65,10 +65,11 @@ EA.Assistente = (() => {
       const r = responder(texto);
       let resp = escolherTexto(r);
       ultimaResp = resp;
+      let html = resp.replace(/</g, '&lt;').replace(/\*(.+?)\*/g, '<b>$1</b>');
       if (EA.Apoios && EA.Apoios.prefs.pictogramas && r.pic) {
-        resp += ' <span class="pic" aria-hidden="true">' + r.pic + '</span>';
+        html += ' <span class="pic" aria-hidden="true">' + r.pic + '</span>';
       }
-      const el = msg('ia', resp.replace(/</g, '&lt;').replace(/\*(.+?)\*/g, '<b>$1</b>'));
+      const el = msg('ia', html);
       if (EA.Apoios && EA.Apoios.prefs.auditivo && EA.A11y) {
         EA.A11y.falar(el.innerText);
       }
