@@ -14,10 +14,12 @@ EA.DADOS = {
   ],
 
   /* Base local de perguntas frequentes.
+     geral: true = definição genérica, usada só se nenhuma entrada específica corresponder
      k: palavras-chave (sem acento) · r: resposta completa · s: versão simplificada · pic: pictograma */
   faq: [
     {
-      k: ['o que e', 'fracao', 'o que é'],
+      geral: true,
+      k: ['fracao', 'fracoes'],
       r: 'Uma fração representa uma parte de um todo dividido em partes iguais. O número de cima (numerador) diz quantas partes pegamos; o de baixo (denominador) diz em quantas partes iguais o todo foi dividido.',
       s: 'Fração é um pedaço de algo dividido em partes iguais. Ex.: 1/2 = uma de duas partes iguais.',
       pic: '🍕'
@@ -36,7 +38,7 @@ EA.DADOS = {
     },
     {
       k: ['equivalente', 'equivalencia', 'igual'],
-      r: 'Frações equivalentes representam a mesma quantidade: 1/2 = 2/4 = 4/8. Para encontrar uma equivalente, multiplique ou divida numerador e denominador pelo mesmo número.',
+      r: 'Frações equivalentes representam a mesma quantidade, mesmo escritas de jeitos diferentes. Exemplo: 1/2 = 2/4, porque multiplicando o numerador e o denominador de 1/2 por 2 obtemos 2/4 — metade de uma pizza é o mesmo que 2 de 4 fatias. Para achar uma equivalente, multiplique ou divida numerador e denominador pelo mesmo número: 1/2 = 2/4 = 4/8.',
       s: '1/2 = 2/4: é a mesma quantidade, escrita de outro jeito.',
       pic: '🔄'
     },
