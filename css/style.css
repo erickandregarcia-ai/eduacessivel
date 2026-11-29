@@ -398,14 +398,21 @@ body.apoio-motor .a11y-bar button{min-width:54px;min-height:54px;font-size:1rem}
 body.apoio-motor .nav a{padding:14px 16px}
 
 /* ---------- responsivo MVP ---------- */
+.demo-grid > *,.prof-grid > *{min-width:0}
+.chat-form input{min-width:0}
+.balao{overflow-wrap:anywhere}
 @media (max-width:900px){
-  .demo-grid{grid-template-columns:1fr}
+  .demo-grid{grid-template-columns:minmax(0,1fr)}
   #card-conq{grid-column:auto}
-  .prof-grid{grid-template-columns:1fr}
+  .prof-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:520px){
   .a11y-bar{width:calc(100% - 20px);justify-content:space-between;bottom:8px;border-radius:16px}
   body{padding-bottom:86px}
   .badges{grid-template-columns:1fr 1fr}
   .chat{max-height:300px}
+  .card-demo{padding:18px 16px}
+  .chat-form{gap:8px}
+  .chat-form .btn{width:auto;flex-shrink:0;padding:10px 16px}
+  .bar-row{grid-template-columns:minmax(0,110px) 1fr 26px}
 }

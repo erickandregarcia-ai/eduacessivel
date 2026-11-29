@@ -19,7 +19,15 @@ EA.Assistente = (() => {
      Manter o retorno { texto, simples, pic } para não quebrar a UI. */
   function responder(pergunta) {
     const q = norm(pergunta);
-    const hit = EA.DADOS.faq.find(f => f.k.some(k => q.includes(k)));
+    /* Entradas específicas têm prioridade sobre a definição geral (geral: true);
+       vence a que tiver mais palavras-chave (em caracteres) presentes na pergunta. */
+    const pontos = f => f.k.filter(k => q.includes(k)).reduce((t, k) => t + k.length, 0);
+    let hit = null, melhor = 0;
+    EA.DADOS.faq.filter(f => !f.geral).forEach(f => {
+      const p = pontos(f);
+      if (p > melhor) { melhor = p; hit = f; }
+    });
+    if (!hit) hit = EA.DADOS.faq.find(f => f.geral && pontos(f) > 0);
     if (!hit) return { texto: EA.DADOS.fallback, simples: EA.DADOS.fallback, pic: '💡' };
     return { texto: hit.r, simples: hit.s, pic: hit.pic };
   }
