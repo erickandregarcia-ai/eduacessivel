@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Faça login na sua conta EduAcessível — tecnologia assistiva para uma educação inclusiva.">
+<meta name="robots" content="noindex"><!-- página de login não deve ser indexada -->
+<meta name="theme-color" content="#073B2C">
+<title>Entrar — EduAcessível</title>
+
+<!-- favicon SVG inline (mesmo do projeto) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232E7D52'/%3E%3Ccircle cx='11' cy='14' r='4' fill='%23FFF8F0'/%3E%3Ccircle cx='21' cy='14' r='4' fill='%23FFF8F0'/%3E%3Ccircle cx='11' cy='14' r='2' fill='%231A4D35'/%3E%3Ccircle cx='21' cy='14' r='2' fill='%231A4D35'/%3E%3C/svg%3E">
+
+<!-- Tipografia: Poppins / Plus Jakarta Sans (fallback para fontes do sistema offline) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+
+<!-- Estilos próprios da tela de login -->
+<link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+<a class="skip-link" href="#login-email">Ir diretamente para o formulário de login</a>
+
+<main class="login-page">
+
+  <!-- ══════════════════════════════════════════════
+       PAINEL ESQUERDO — Identidade visual
+  ══════════════════════════════════════════════════ -->
+  <section class="login-visual" aria-labelledby="visual-titulo">
+
+    <!-- Fundo verde-escuro com curva orgânica à direita e colinas verdes na base -->
+    <svg class="visual-fundo" viewBox="0 0 640 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="ea-verde-bg" x1="0%" y1="0%" x2="85%" y2="100%">
+          <stop offset="0%" stop-color="#052E22"/>
+          <stop offset="52%" stop-color="#083D2C"/>
+          <stop offset="100%" stop-color="#0B4A36"/>
+        </linearGradient>
+        <radialGradient id="ea-verde-luz" cx="42%" cy="44%" r="48%">
+          <stop offset="0%" stop-color="#196E50" stop-opacity=".38"/>
+          <stop offset="100%" stop-color="#083D2C" stop-opacity="0"/>
+        </radialGradient>
+        <clipPath id="ea-curva-clip">
+          <path d="M0 0 H556 C598 140 608 290 586 450 C566 595 604 755 568 900 H0 Z"/>
+        </clipPath>
+      </defs>
+
+      <!-- Sombra suave da borda ondulada -->
+      <path d="M0 0 H572 C614 140 624 290 602 450 C582 595 620 755 584 900 H0 Z" fill="#D5EAE0" opacity=".85"/>
+
+      <!-- Painel verde principal recortado na curva -->
+      <g clip-path="url(#ea-curva-clip)">
+        <rect x="0" y="0" width="640" height="900" fill="url(#ea-verde-bg)"/>
+        <!-- Luz difusa sem borda marcada -->
+        <rect x="0" y="0" width="640" height="900" fill="url(#ea-verde-luz)"/>
+        <!-- Colinas orgânicas na base -->
+        <path d="M-20 600 C95 595 160 695 270 760 C370 818 465 775 610 855 L610 910 L-20 910 Z" fill="#1C6243" opacity=".88"/>
+        <path d="M320 845 C415 790 515 795 605 865 L605 910 L320 910 Z" fill="#32835B" opacity=".9"/>
+        <path d="M-20 740 C85 735 150 815 245 845 C335 872 425 845 500 905 L-20 905 Z" fill="#52B774"/>
+        <path d="M-15 906 C85 846 285 842 475 906 Z" fill="#9AE8A8"/>
+      </g>
+    </svg>
+
+    <div class="visual-conteudo">
+      <!-- Marca EduAcessível -->
+      <a class="login-logo" href="login.html" aria-label="EduAcessível">
+        <svg viewBox="0 0 56 44" aria-hidden="true" focusable="false">
+          <!-- Capelo com borla à esquerda (fiel à identidade da referência) -->
+          <path d="M28 4 L53 15 L28 26 L3 15 Z" fill="#9AF597"/>
+          <path d="M14 21.5 V30.5 C14 35.8 20.5 39 28 39 C35.5 39 42 35.8 42 30.5 V21.5 L28 27.8 Z" fill="#8AE896"/>
+          <path d="M9 17.5 V31.5" stroke="#9AF597" stroke-width="3" stroke-linecap="round"/>
+          <path d="M9 31 C6.8 33 6.8 36.5 9 37.5 C11.2 36.5 11.2 33 9 31 Z" fill="#9AF597"/>
+        </svg>
+        <span class="login-logo-nome">Edu<em>Acessível</em></span>
+      </a>
+
+      <!-- Headline principal -->
+      <h1 class="visual-titulo" id="visual-titulo">
+        <span class="visual-linha1">Aprenda<span class="visual-brilhos" aria-hidden="true"><i></i><i></i><i></i></span></span>
+        <span class="visual-linha2">do seu <em>jeito</em></span>
+      </h1>
+
+      <p class="visual-subtitulo">
+        Um espaço para a aprendizagem que se adapta ao seu jeito de aprender.
+      </p>
+    </div>
+
+    <!-- Mascote original do projeto (mesmo vetor de index.html, enquadrado por inteiro) -->
+    <div class="visual-mascote-area">
+      <svg class="visual-mascote" viewBox="0 0 320 348" preserveAspectRatio="xMidYMid meet" role="img"
+           aria-label="Camaleão verde, mascote do EduAcessível, usando óculos e segurando um livro">
+        <!-- Halo claro e elementos orgânicos de fundo (tons pastéis luminosos sobre o verde-escuro) -->
+        <ellipse cx="160" cy="182" rx="126" ry="120" fill="#C4F0D9"/>
+        <ellipse cx="60" cy="92" rx="34" ry="22" fill="#DCE4FA" transform="rotate(-30 60 92)"/>
+        <ellipse cx="266" cy="118" rx="40" ry="24" fill="#9BE6D6" opacity=".62" transform="rotate(20 266 118)"/>
+        <!-- Cauda em espiral -->
+        <path d="M70 292 C32 292 22 252 46 236 C66 222 92 236 89 259 C86 277 65 281 57 268"
+              fill="none" stroke="#45B98C" stroke-width="26" stroke-linecap="round"/>
+        <!-- Patas -->
+        <ellipse cx="128" cy="318" rx="20" ry="11" fill="#2A8C68"/>
+        <ellipse cx="192" cy="318" rx="20" ry="11" fill="#2A8C68"/>
+        <!-- Corpo e barriga -->
+        <ellipse cx="160" cy="255" rx="82" ry="68" fill="#45B98C"/>
+        <ellipse cx="160" cy="270" rx="52" ry="46" fill="#DDF8E4"/>
+        <!-- Braço acenando -->
+        <path d="M226 248 C248 232 253 210 246 192" fill="none" stroke="#45B98C"
+              stroke-width="17" stroke-linecap="round"/>
+        <circle cx="246" cy="188" r="11" fill="#45B98C"/>
+        <!-- Livro aberto -->
+        <path d="M160 196 C146 188 130 188 121 193 L121 230 C130 225 146 225 160 233
+                 C174 225 190 225 199 230 L199 193 C190 188 174 188 160 196 Z"
+              fill="#FFFFFF" stroke="#182C4C" stroke-width="3.8" stroke-linejoin="round"/>
+        <path d="M160 196 L160 233" stroke="#182C4C" stroke-width="3.8"/>
+        <path d="M128 203 C136 199 146 199 154 203 M128 212 C136 208 146 208 154 212
+                 M192 203 C184 199 174 199 166 203 M192 212 C184 208 174 208 166 212"
+              fill="none" stroke="#9ADBC3" stroke-width="2.6" stroke-linecap="round"/>
+        <!-- Cabeça e crista -->
+        <ellipse cx="160" cy="118" rx="72" ry="62" fill="#57CA9B"/>
+        <path d="M118 66 Q160 22 202 66 Q160 52 118 66 Z" fill="#2BC9BC"/>
+        <!-- Bochechas -->
+        <circle cx="112" cy="140" r="9" fill="#F49782" opacity=".78"/>
+        <circle cx="208" cy="140" r="9" fill="#F49782" opacity=".78"/>
+        <!-- Olhos -->
+        <circle cx="126" cy="112" r="20" fill="#FFFFFF"/>
+        <circle cx="194" cy="112" r="20" fill="#FFFFFF"/>
+        <circle cx="128" cy="114" r="10" fill="#182C4C"/>
+        <circle cx="192" cy="114" r="10" fill="#182C4C"/>
+        <circle cx="131" cy="110" r="3.5" fill="#FFFFFF"/>
+        <circle cx="195" cy="110" r="3.5" fill="#FFFFFF"/>
+        <!-- Óculos -->
+        <circle cx="126" cy="112" r="27" fill="none" stroke="#182C4C" stroke-width="5.2"/>
+        <circle cx="194" cy="112" r="27" fill="none" stroke="#182C4C" stroke-width="5.2"/>
+        <path d="M153 110 Q160 105 167 110" fill="none" stroke="#182C4C" stroke-width="5.2"/>
+        <path d="M99 110 L84 102 M221 110 L236 102" stroke="#182C4C" stroke-width="5.2" stroke-linecap="round"/>
+        <!-- Narinas e sorriso -->
+        <circle cx="148" cy="142" r="3" fill="#2A8C68"/>
+        <circle cx="172" cy="142" r="3" fill="#2A8C68"/>
+        <path d="M140 154 Q160 170 180 154" fill="none" stroke="#185C43"
+              stroke-width="4.5" stroke-linecap="round"/>
+        <!-- Folhas decorativas -->
+        <path d="M40 60 Q48 44 62 42 Q58 58 46 64 Z" fill="#63CF93"/>
+        <path d="M272 52 Q280 36 294 34 Q290 50 278 56 Z" fill="#4FD0B3"/>
+      </svg>
+    </div>
+  </section><!-- /login-visual -->
+
+
+  <!-- ══════════════════════════════════════════════
+       PAINEL DIREITO — Formulário de login
+  ══════════════════════════════════════════════════ -->
+  <div class="login-form-panel">
+    <!-- Onda orgânica verde-lima no canto superior direito -->
+    <svg class="form-blob" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="ea-canto-verde" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#A6FA72"/>
+          <stop offset="55%" stop-color="#76EC9B"/>
+          <stop offset="100%" stop-color="#78E8C8"/>
+        </linearGradient>
+      </defs>
+      <path d="M35 0 H240 V215 C205 205 182 170 155 138 C122 98 62 82 40 36 C32 20 32 8 35 0 Z" fill="url(#ea-canto-verde)"/>
+    </svg>
+
+    <div class="login-card">
+
+      <!-- ── Abas Estudante / Professor ── -->
+      <div class="login-tabs" role="tablist" aria-label="Tipo de perfil">
+        <button class="login-tab ativo" type="button" role="tab" id="tab-estudante"
+                aria-selected="true" aria-controls="painel-login" tabindex="0" data-perfil="estudante">
+          <svg viewBox="0 0 28 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M14 2.5 L26.5 8.5 L14 14.5 L1.5 8.5 Z"/>
+            <path d="M6.8 11.8 V16.8 C6.8 19.3 10.1 21 14 21 C17.9 21 21.2 19.3 21.2 16.8 V11.8 L14 15.3 Z"/>
+            <path d="M24.2 9.6 V16.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Estudante
+        </button>
+        <button class="login-tab" type="button" role="tab" id="tab-professor"
+                aria-selected="false" aria-controls="painel-login" tabindex="-1" data-perfil="professor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="7.5" r="4"/>
+            <path d="M4.5 20.5 C4.5 16.9 7.8 14.5 12 14.5 C16.2 14.5 19.5 16.9 19.5 20.5 Z"/>
+          </svg>
+          Professor
+        </button>
+      </div>
+
+      <!-- ── Painel do formulário ── -->
+      <section id="painel-login" role="tabpanel" aria-labelledby="tab-estudante">
+
+        <header class="login-header">
+          <h2 class="login-titulo">Bem-vindo de volta!</h2>
+          <p class="login-subtitulo" id="login-desc">Entre na sua conta para continuar aprendendo.</p>
+        </header>
+
+        <!-- Alerta global (preenchido via JS) -->
+        <div class="alerta-erro" id="alerta-global" role="alert" aria-live="assertive" aria-atomic="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <span id="alerta-global-txt"></span>
+        </div>
+
+        <form id="form-login" novalidate aria-describedby="login-desc" autocomplete="on">
+
+          <!-- E-mail -->
+          <div class="campo-grupo">
+            <label class="campo-label" for="login-email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2.5" y="4" width="19" height="16" rx="3.5"/>
+                <path d="M2.8 13 H7.5 L9.3 15.5 H14.7 L16.5 13 H21.2"/>
+              </svg>
+              E-mail
+            </label>
+            <div class="campo-wrapper">
+              <input class="campo-input" type="email" id="login-email" name="email"
+                     placeholder="Digite seu e-mail" autocomplete="email" inputmode="email"
+                     spellcheck="false" aria-required="true" aria-describedby="erro-email" aria-invalid="false">
+            </div>
+            <div class="msg-erro-campo" id="erro-email" role="alert" aria-live="polite">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+              <span id="erro-email-txt"></span>
+            </div>
+          </div>
+
+          <!-- Senha -->
+          <div class="campo-grupo campo-senha">
+            <label class="campo-label" for="login-senha">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="10.5" width="16" height="11" rx="2.8"/>
+                <path d="M8 10.5 V7.2 A4 4 0 0 1 16 7.2 V10.5"/>
+                <circle cx="12" cy="16" r="1.3" fill="currentColor"/>
+              </svg>
+              Senha
+            </label>
+            <div class="campo-wrapper">
+              <input class="campo-input" type="password" id="login-senha" name="password"
+                     placeholder="Digite sua senha" autocomplete="current-password"
+                     aria-required="true" aria-describedby="erro-senha" aria-invalid="false">
+              <button type="button" class="btn-toggle-senha" id="btn-toggle-senha"
+                      aria-label="Mostrar senha" aria-pressed="false" title="Mostrar ou ocultar senha">
+                <svg class="icone-olho-aberto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/>
+                </svg>
+                <svg class="icone-olho-fechado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-10.5-8-10.5-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 10.5 8 10.5 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                  <line x1="1" y1="1" x2="23" y2="23"/>
+                </svg>
+              </button>
+            </div>
+            <div class="msg-erro-campo" id="erro-senha" role="alert" aria-live="polite">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+              <span id="erro-senha-txt"></span>
+            </div>
+          </div>
+
+          <!-- Lembrar de mim (funcionalidade preservada) -->
+          <div class="login-opcoes">
+            <label class="lembrar-label" for="lembrar-email">
+              <input type="checkbox" id="lembrar-email" name="lembrar" autocomplete="off">
+              <span class="checkbox-visual" aria-hidden="true">
+                <svg class="checkbox-tick" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                  <polyline points="2,6 5,9 10,3"/>
+                </svg>
+              </span>
+              Lembrar de mim
+            </label>
+          </div>
+
+          <!-- Botão principal -->
+          <button type="submit" class="btn-entrar" id="btn-entrar" aria-label="Entrar na conta">
+            <span class="estado-normal">
+              Entrar
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="13,6 19,12 13,18"/>
+              </svg>
+            </span>
+            <span class="estado-loading" aria-hidden="true">
+              <span class="spinner"></span>
+              Verificando...
+            </span>
+            <span class="estado-sucesso" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                <polyline points="20,6 9,17 4,12"/>
+              </svg>
+              Entrando...
+            </span>
+          </button>
+
+          <a href="#" class="link-esqueceu" id="link-esqueceu"
+             aria-label="Esqueceu sua senha? Abre o fluxo de recuperação">Esqueceu sua senha?</a>
+
+        </form><!-- /form-login -->
+
+        <p class="login-cadastro">
+          Ainda não tem uma conta?
+          <a href="#" id="link-cadastro" aria-label="Solicite seu acesso — abre o fluxo de cadastro">Solicite seu acesso.</a>
+        </p>
+
+      </section><!-- /painel-login -->
+
+      <!-- ── Acesso rápido para demonstração (MVP) ── -->
+      <section class="demo-acesso" aria-labelledby="demo-acesso-titulo">
+        <div class="demo-acesso-topo">
+          <h3 class="demo-acesso-titulo" id="demo-acesso-titulo">Acesso rápido para demonstração</h3>
+          <span class="demo-acesso-selo">MVP · Teste</span>
+        </div>
+        <p class="demo-acesso-aviso">
+          Contas públicas de teste exclusivas para apresentação deste MVP. Não utilizar em produção.
+        </p>
+
+        <div class="demo-perfis">
+          <!-- Perfil Estudante -->
+          <article class="demo-perfil-card" aria-labelledby="demo-estudante-titulo">
+            <h4 class="demo-perfil-nome" id="demo-estudante-titulo">
+              <svg viewBox="0 0 28 24" fill="currentColor" aria-hidden="true" focusable="false">
+                <path d="M14 2.5 L26.5 8.5 L14 14.5 L1.5 8.5 Z"/>
+                <path d="M6.8 11.8 V16.8 C6.8 19.3 10.1 21 14 21 C17.9 21 21.2 19.3 21.2 16.8 V11.8 L14 15.3 Z"/>
+                <path d="M24.2 9.6 V16.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              Perfil Estudante
+            </h4>
+            <dl class="demo-credenciais">
+              <div><dt>E-mail:</dt><dd><code>demo@eduacessivel.com</code></dd></div>
+              <div><dt>Senha:</dt><dd><code>EduAcessivel2026!</code></dd></div>
+            </dl>
+            <button type="button" class="btn-demo-rapido" id="btn-demo-estudante"
+                    data-perfil="estudante"
+                    data-email="demo@eduacessivel.com"
+                    data-senha="EduAcessivel2026!"
+                    aria-label="Entrar como estudante usando credenciais de demonstração">
+              Entrar como estudante
+            </button>
+          </article>
+
+          <!-- Perfil Professor -->
+          <article class="demo-perfil-card" aria-labelledby="demo-professor-titulo">
+            <h4 class="demo-perfil-nome" id="demo-professor-titulo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="7.5" r="4"/>
+                <path d="M4.5 20.5 C4.5 16.9 7.8 14.5 12 14.5 C16.2 14.5 19.5 16.9 19.5 20.5 Z"/>
+              </svg>
+              Perfil Professor
+            </h4>
+            <dl class="demo-credenciais">
+              <div><dt>E-mail:</dt><dd><code>demo@eduacessivel.com</code></dd></div>
+              <div><dt>Senha:</dt><dd><code>EduAcessivel2026!</code></dd></div>
+            </dl>
+            <button type="button" class="btn-demo-rapido" id="btn-demo-professor"
+                    data-perfil="professor"
+                    data-email="demo@eduacessivel.com"
+                    data-senha="EduAcessivel2026!"
+                    aria-label="Entrar como professor usando credenciais de demonstração">
+              Entrar como professor
+            </button>
+          </article>
+        </div>
+      </section>
+    </div><!-- /login-card -->
+  </div><!-- /login-form-panel -->
+
+</main><!-- /login-page -->
+
+<!-- ───────────────────────────────────────────────────
+     Scripts (integração intacta com js/auth.js)
+──────────────────────────────────────────────────── -->
+<script src="js/auth.js"></script>
+<script>
+/**
+ * EduAcessível — Login UI Controller
+ * Gerencia todos os comportamentos da tela de login:
+ * validação em tempo real, estados de botão, abas, mostrar/ocultar senha.
+ */
+(function () {
+  'use strict';
+
+  // ── Referências DOM ──────────────────────────────────────────────────────────
+  const form          = document.getElementById('form-login');
+  const painelLogin   = document.getElementById('painel-login');
+  const inputEmail    = document.getElementById('login-email');
+  const inputSenha    = document.getElementById('login-senha');
+  const btnEntrar     = document.getElementById('btn-entrar');
+  const btnToggle     = document.getElementById('btn-toggle-senha');
+  const lembrarCheck  = document.getElementById('lembrar-email');
+  const linkEsqueceu  = document.getElementById('link-esqueceu');
+  const linkCadastro  = document.getElementById('link-cadastro');
+  const alertaGlobal  = document.getElementById('alerta-global');
+  const alertaTxt     = document.getElementById('alerta-global-txt');
+  const tabs          = Array.from(document.querySelectorAll('.login-tab'));
+  const botoesDemo    = Array.from(document.querySelectorAll('.btn-demo-rapido'));
+
+  // elementos de erro inline
+  const erroEmailEl   = document.getElementById('erro-email');
+  const erroEmailTxt  = document.getElementById('erro-email-txt');
+  const erroSenhaEl   = document.getElementById('erro-senha');
+  const erroSenhaTxt  = document.getElementById('erro-senha-txt');
+
+  // perfil selecionado na aba
+  let perfilAtivo = 'estudante';
+
+  // ── Estado de validação ──────────────────────────────────────────────────────
+  let submetidoUmaVez = false;
+
+  // ── Inicialização ─────────────────────────────────────────────────────────────
+  function init() {
+    const emailLembrado = EA.Auth.obterEmailLembrado();
+    if (emailLembrado) {
+      inputEmail.value = emailLembrado;
+      lembrarCheck.checked = true;
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', onTabClick);
+      tab.addEventListener('keydown', onTabKeydown);
+    });
+    botoesDemo.forEach(btn => {
+      btn.addEventListener('click', onAcessoRapido);
+    });
+    btnToggle.addEventListener('click', onToggleSenha);
+    form.addEventListener('submit', onSubmit);
+    linkEsqueceu.addEventListener('click', onEsqueceuSenha);
+    linkCadastro.addEventListener('click', onCriarConta);
+
+    inputEmail.addEventListener('input', () => {
+      ocultarErroGlobal();
+      if (submetidoUmaVez) validarCampoEmail();
+    });
+    inputEmail.addEventListener('blur',  () => { if (inputEmail.value) validarCampoEmail(); });
+    inputSenha.addEventListener('input', () => {
+      ocultarErroGlobal();
+      if (submetidoUmaVez) validarCampoSenha();
+    });
+    inputSenha.addEventListener('blur',  () => { if (inputSenha.value) validarCampoSenha(); });
+  }
+
+  // ── Abas (clique + setas de teclado WAI-ARIA) ─────────────────────────────────
+  function ativarTab(tabClicada, focar) {
+    perfilAtivo = tabClicada.dataset.perfil;
+
+    tabs.forEach(t => {
+      const ativa = t === tabClicada;
+      t.classList.toggle('ativo', ativa);
+      t.setAttribute('aria-selected', String(ativa));
+      t.setAttribute('tabindex', ativa ? '0' : '-1');
+    });
+
+    if (painelLogin) {
+      painelLogin.setAttribute('aria-labelledby', tabClicada.id);
+    }
+    if (focar) {
+      tabClicada.focus();
+    }
+
+    ocultarErroGlobal();
+    limparErroCampo('email');
+    limparErroCampo('senha');
+    submetidoUmaVez = false;
+  }
+
+  function onTabClick(e) {
+    ativarTab(e.currentTarget, false);
+  }
+
+  function onTabKeydown(e) {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return;
+    e.preventDefault();
+    const atual = tabs.indexOf(e.currentTarget);
+    let prox = atual;
+    if (e.key === 'ArrowRight') prox = (atual + 1) % tabs.length;
+    if (e.key === 'ArrowLeft')  prox = (atual - 1 + tabs.length) % tabs.length;
+    if (e.key === 'Home')       prox = 0;
+    if (e.key === 'End')        prox = tabs.length - 1;
+    ativarTab(tabs[prox], true);
+  }
+
+  // ── Mostrar / ocultar senha ───────────────────────────────────────────────────
+  function onToggleSenha() {
+    const visivel = inputSenha.type === 'text';
+    inputSenha.type = visivel ? 'password' : 'text';
+    btnToggle.setAttribute('aria-pressed', String(!visivel));
+    btnToggle.setAttribute('aria-label', !visivel ? 'Ocultar senha' : 'Mostrar senha');
+
+    const olhoAberto  = btnToggle.querySelector('.icone-olho-aberto');
+    const olhoFechado = btnToggle.querySelector('.icone-olho-fechado');
+    olhoAberto.style.display  = visivel ? 'block' : 'none';
+    olhoFechado.style.display = visivel ? 'none'  : 'block';
+  }
+
+  // ── Validação de campos individuais ──────────────────────────────────────────
+  function validarCampoEmail() {
+    const erro = EA.Auth.validarEmail(inputEmail.value);
+    if (erro) {
+      mostrarErroCampo('email', erro);
+      return false;
+    }
+    limparErroCampo('email');
+    inputEmail.classList.add('sucesso-campo');
+    return true;
+  }
+
+  function validarCampoSenha() {
+    const erro = EA.Auth.validarSenha(inputSenha.value);
+    if (erro) {
+      mostrarErroCampo('senha', erro);
+      return false;
+    }
+    limparErroCampo('senha');
+    inputSenha.classList.add('sucesso-campo');
+    return true;
+  }
+
+  // ── Exibição de erros inline ─────────────────────────────────────────────────
+  function mostrarErroCampo(campo, mensagem) {
+    if (campo === 'email') {
+      erroEmailTxt.textContent = mensagem;
+      erroEmailEl.classList.add('visivel');
+      inputEmail.setAttribute('aria-invalid', 'true');
+      inputEmail.classList.add('erro-campo');
+      inputEmail.classList.remove('sucesso-campo');
+    } else {
+      erroSenhaTxt.textContent = mensagem;
+      erroSenhaEl.classList.add('visivel');
+      inputSenha.setAttribute('aria-invalid', 'true');
+      inputSenha.classList.add('erro-campo');
+      inputSenha.classList.remove('sucesso-campo');
+    }
+  }
+
+  function limparErroCampo(campo) {
+    if (campo === 'email') {
+      erroEmailEl.classList.remove('visivel');
+      inputEmail.setAttribute('aria-invalid', 'false');
+      inputEmail.classList.remove('erro-campo');
+    } else {
+      erroSenhaEl.classList.remove('visivel');
+      inputSenha.setAttribute('aria-invalid', 'false');
+      inputSenha.classList.remove('erro-campo');
+    }
+  }
+
+  // ── Alerta global (suporta erro, info e sucesso) ─────────────────────────────
+  function mostrarErroGlobal(mensagem, tipo) {
+    alertaTxt.textContent = mensagem;
+    alertaGlobal.classList.remove('alerta-info', 'alerta-sucesso');
+    if (tipo === 'info') alertaGlobal.classList.add('alerta-info');
+    if (tipo === 'sucesso') alertaGlobal.classList.add('alerta-sucesso');
+    alertaGlobal.classList.add('visivel');
+    alertaGlobal.setAttribute('tabindex', '-1');
+  }
+
+  function ocultarErroGlobal() {
+    alertaGlobal.classList.remove('visivel', 'alerta-info', 'alerta-sucesso');
+    alertaTxt.textContent = '';
+  }
+
+  // ── Estado do botão ───────────────────────────────────────────────────────────
+  function setBtnEstado(estado) {
+    const bloqueado = estado === 'carregando' || estado === 'sucesso';
+    btnEntrar.classList.remove('carregando', 'sucesso');
+    btnEntrar.disabled = false;
+    botoesDemo.forEach(b => { b.disabled = bloqueado; });
+
+    if (estado === 'carregando') {
+      btnEntrar.classList.add('carregando');
+      btnEntrar.disabled = true;
+      btnEntrar.setAttribute('aria-label', 'Verificando credenciais, aguarde...');
+    } else if (estado === 'sucesso') {
+      btnEntrar.classList.add('sucesso');
+      btnEntrar.disabled = true;
+      btnEntrar.setAttribute('aria-label', 'Login realizado! Redirecionando...');
+    } else {
+      btnEntrar.setAttribute('aria-label', 'Entrar na conta');
+    }
+  }
+
+  // ── Acesso rápido para demonstração ───────────────────────────────────────────
+  function onAcessoRapido(e) {
+    if (EA.Auth.carregando || btnEntrar.disabled) return;
+    const btn = e.currentTarget;
+    const perfil = btn.dataset.perfil;
+    const emailDemo = btn.dataset.email || '';
+    const senhaDemo = btn.dataset.senha || '';
+
+    const tabAlvo = tabs.find(t => t.dataset.perfil === perfil);
+    if (tabAlvo) {
+      ativarTab(tabAlvo, false);
+    }
+
+    inputEmail.value = emailDemo;
+    inputSenha.value = senhaDemo;
+
+    if (typeof form.requestSubmit === 'function') {
+      form.requestSubmit();
+    } else {
+      form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+    }
+  }
+
+  // ── Submit ────────────────────────────────────────────────────────────────────
+  async function onSubmit(e) {
+    e.preventDefault();
+    submetidoUmaVez = true;
+    ocultarErroGlobal();
+
+    const emailOk = validarCampoEmail();
+    const senhaOk = validarCampoSenha();
+
+    if (!emailOk) { inputEmail.focus(); return; }
+    if (!senhaOk) { inputSenha.focus(); return; }
+
+    setBtnEstado('carregando');
+
+    const resultado = await EA.Auth.login({
+      email:   inputEmail.value,
+      senha:   inputSenha.value,
+      perfil:  perfilAtivo,
+      lembrar: lembrarCheck.checked,
+    });
+
+    if (resultado.sucesso) {
+      setBtnEstado('sucesso');
+      const destino = (resultado.dados && resultado.dados.destino) || 'index.html#demo';
+
+      setTimeout(() => {
+        window.location.href = destino;
+      }, 650);
+
+    } else {
+      setBtnEstado('normal');
+
+      if (resultado.campo === 'email') {
+        mostrarErroCampo('email', resultado.erro);
+        inputEmail.focus();
+      } else if (resultado.campo === 'senha') {
+        mostrarErroCampo('senha', resultado.erro);
+        inputSenha.focus();
+      } else {
+        inputEmail.classList.remove('sucesso-campo');
+        inputSenha.classList.remove('sucesso-campo');
+        inputEmail.classList.add('erro-campo');
+        inputSenha.classList.add('erro-campo');
+        inputEmail.setAttribute('aria-invalid', 'true');
+        inputSenha.setAttribute('aria-invalid', 'true');
+        mostrarErroGlobal(resultado.erro, 'erro');
+        inputSenha.focus();
+      }
+    }
+  }
+
+  // ── Links de ação (preparados para backend) ───────────────────────────────────
+  function onEsqueceuSenha(e) {
+    e.preventDefault();
+    mostrarErroGlobal('A recuperação de senha será habilitada assim que o serviço de autenticação estiver conectado.', 'info');
+  }
+
+  function onCriarConta(e) {
+    e.preventDefault();
+    mostrarErroGlobal('A solicitação de acesso será habilitada assim que o serviço de cadastro estiver conectado.', 'info');
+  }
+
+  // ── Inicializa ────────────────────────────────────────────────────────────────
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+})();
+</script>
+
+</body>
+</html>

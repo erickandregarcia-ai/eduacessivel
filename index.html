@@ -2,6 +2,36 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<script>
+  /* Auth Guard do MVP: bloqueia exibição antes da autenticação e redireciona imediatamente para login.html */
+  (function () {
+    function verificarSessao() {
+      try {
+        var raw = sessionStorage.getItem('ea_sessao_demo');
+        var sessao = raw ? JSON.parse(raw) : null;
+        if (!sessao || sessao.autenticado !== true) {
+          document.documentElement.style.visibility = 'hidden';
+          window.location.replace('login.html');
+          return false;
+        }
+        document.documentElement.style.visibility = '';
+        return true;
+      } catch (e) {
+        document.documentElement.style.visibility = 'hidden';
+        window.location.replace('login.html');
+        return false;
+      }
+    }
+
+    verificarSessao();
+
+    /* Revalida ao restaurar do cache de histórico (botão Voltar após sair) */
+    window.addEventListener('pageshow', function (ev) {
+      if (ev.persisted) verificarSessao();
+    });
+  })();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=login.html"></noscript>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="EduAcessível: tecnologia assistiva que apoia a participação de estudantes com diferentes necessidades em aulas presenciais. MVP demonstrativo do Hack Brasil 2026.">
 <title>EduAcessível | Apoio, autonomia e participação para cada forma de aprender</title>
@@ -31,6 +61,7 @@
       <a href="#planos">Planos</a>
     </nav>
     <span class="badge">MVP · apresentação conceitual</span>
+    <a class="btn" id="btn-sair" href="login.html" aria-label="Sair da sessão e voltar ao login" style="font-size:.85rem;padding:7px 15px;min-height:36px;border-radius:999px;border:1px solid #d4c5b3;background:#fff;text-decoration:none;color:var(--ameixa);" title="Sair da sessão">Sair</a>
     <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">☰</button>
   </div>
 </header>

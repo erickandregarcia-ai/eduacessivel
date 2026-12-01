@@ -36,6 +36,27 @@ window.EA = window.EA || {};
     });
   });
 
+  /* logout da sessão demonstrativa */
+  const btnSair = document.getElementById('btn-sair');
+  if (btnSair) {
+    btnSair.addEventListener('click', e => {
+      e.preventDefault();
+      try { sessionStorage.removeItem('ea_sessao_demo'); } catch (_) {}
+      window.location.replace('login.html');
+    });
+  }
+
+  /* rolagem suave inicial quando acessado diretamente via hash (#demo ou #professor) */
+  if (window.location.hash) {
+    const idInicial = window.location.hash.slice(1);
+    const alvoInicial = document.getElementById(idInicial);
+    if (alvoInicial) {
+      setTimeout(() => {
+        alvoInicial.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 150);
+    }
+  }
+
   /* inicializa módulos */
   ['A11y', 'Conq', 'Apoios', 'Assistente', 'Professor'].forEach(m => {
     if (EA[m] && EA[m].init) {

@@ -459,3 +459,19 @@ body.apoio-motor .nav a{padding:14px 16px}
   .topo .badge{display:none}
   .nav a{padding:8px 9px}
 }
+
+/* ---------- botão sair ---------- */
+#btn-sair{
+  transition:background .15s, border-color .15s;
+}
+#btn-sair:hover{
+  background:var(--lavanda)!important;
+  border-color:var(--ameixa)!important;
+}
+@media (max-width:600px){
+  #btn-sair{
+    padding:5px 10px!important;
+    font-size:.8rem!important;
+    min-height:32px!important;
+  }
+}
