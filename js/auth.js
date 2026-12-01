@@ -78,7 +78,7 @@ EA.Auth = (function () {
    */
   async function _chamarAPI(email, senha, perfil) {
     const emailLimpo = email.trim().toLowerCase();
-    const destinoDemo = perfil === 'professor' ? 'index.html#professor' : 'index.html#demo';
+    const destinoDemo = perfil === 'professor' ? 'index.html#professor' : 'index.html';
 
     if (!CONFIG.API_URL) {
       // Simula latência realista de rede para feedback visual de carregamento

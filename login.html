@@ -624,7 +624,7 @@
 
     if (resultado.sucesso) {
       setBtnEstado('sucesso');
-      const destino = (resultado.dados && resultado.dados.destino) || 'index.html#demo';
+      const destino = (resultado.dados && resultado.dados.destino) || 'index.html';
 
       setTimeout(() => {
         window.location.href = destino;

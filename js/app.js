@@ -46,13 +46,17 @@ window.EA = window.EA || {};
     });
   }
 
-  /* rolagem suave inicial quando acessado diretamente via hash (#demo ou #professor) */
-  if (window.location.hash) {
-    const idInicial = window.location.hash.slice(1);
-    const alvoInicial = document.getElementById(idInicial);
-    if (alvoInicial) {
+  /* garante abertura no topo quando acessada sem âncora; rola suavemente apenas para #professor */
+  if (!window.location.hash) {
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+  } else if (window.location.hash === '#professor') {
+    const alvoProf = document.getElementById('professor');
+    if (alvoProf) {
       setTimeout(() => {
-        alvoInicial.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        alvoProf.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 150);
     }
   }
